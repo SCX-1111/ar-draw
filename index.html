@@ -20,6 +20,8 @@ button,label.btn{flex:1 1 auto;min-height:42px;padding:0 10px;border:0;border-ra
 button.on{background:#ffd400;color:#000}
 input[type=range]{flex:1;height:36px;accent-color:#ffd400}
 input[type=file]{display:none}
+#panel{display:flex;flex-direction:column;gap:8px}
+#bar.min #panel{display:none}
 #adj{display:none;flex-direction:column;gap:4px;padding:8px;border-radius:12px;background:rgba(255,255,255,.06)}
 #adj.show{display:flex}
 .sw{flex:0 0 42px;height:42px;border-radius:50%;border:3px solid transparent}
@@ -39,10 +41,12 @@ input[type=file]{display:none}
 <button id="toggle" title="Leiste ein/aus">☰</button>
 
 <div id="bar">
-  <div class="row">
-    <span>Deckkraft</span>
-    <input id="op" type="range" min="0" max="100" value="60">
+  <div class="row" id="compact">
+    <button id="lock" style="flex:none">Fixieren</button>
+    <input id="op" type="range" min="0" max="100" value="60" title="Deckkraft">
+    <button id="more" style="flex:none;width:48px">▴</button>
   </div>
+  <div id="panel">
   <div class="row" id="modes">
     <button data-m="normal" class="on">Normal</button>
     <button data-m="tone">Tonwert</button>
@@ -69,10 +73,10 @@ input[type=file]{display:none}
     <input id="file" type="file" accept="image/*">
   </div>
   <div class="row">
-    <button id="lock">Fixieren</button>
     <button id="flip">Spiegeln</button>
     <button id="torch">Licht</button>
     <button id="reset">Reset</button>
+  </div>
   </div>
 </div>
 
@@ -228,7 +232,11 @@ $('lock').onclick=()=>{
   locked=!locked;$('lock').classList.toggle('on',locked);
   $('lock').textContent=locked?'Lösen':'Fixieren';
   $('lockhint').style.display=locked?'block':'none';
+  setMin(locked);
 };
+function setMin(m){$('bar').classList.toggle('min',m);$('more').textContent=m?'▴':'▾';}
+$('more').onclick=()=>setMin(!$('bar').classList.contains('min'));
+setMin(false);
 $('flip').onclick=()=>{flip=!flip;$('flip').classList.toggle('on',flip);apply();};
 $('reset').onclick=fit;
 $('torch').onclick=async()=>{
